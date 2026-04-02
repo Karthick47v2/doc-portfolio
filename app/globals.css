@@ -1,26 +1,172 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Brand = logo.svg: stroke #55326b, fill #6c2d8e, detail #3e3748 */
+  --color-plum: #55326b;
+  --color-plum-mid: #6c2d8e;
+  --color-plum-deep: #3e3748;
+  --color-purple: #6c2d8e;
+  --color-violet: #9a62b3;
+  --color-lavender: #c9b3e8;
+  --color-lilac: #ede6f7;
+  --color-blush: #f7f3fc;
+  --color-cream: #faf8f5;
+  --color-gold: #c9a96e;
+  --color-gold-light: #f0e4c8;
+  --color-charcoal: #3e3748;
+  --color-body: #4e4558;
+  --color-muted: #6f6778;
+  --color-border: rgb(108 45 142 / 0.14);
+  --color-border-soft: rgb(108 45 142 / 0.07);
+  --color-border-input: #eae5f3;
+  --color-surface-input: #fdfbff;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+
+  /* Layout & spacing — page rhythm, nav offset, hero clearance */
+  --spacing-site-header: 8.5rem;
+  --spacing-hero-offset: 8.75rem;
+  --spacing-nav-link: 1.375rem;
+  --spacing-section-block: 5rem;
+  --spacing-section-inline: 1.5rem;
+  --spacing-section-inline-md: 2.5rem;
+  --spacing-section-inline-lg: 3.5rem;
+
+  --max-width-prose-tight: 26.25rem;
+  --max-width-prose-mid: 30rem;
+  --max-width-prose: 32.5rem;
+  --max-width-prose-wide: 36.25rem;
+
+  --radius-card: 1.25rem;
+  --radius-card-xl: 1.75rem;
+
+  --border-width-hairline: 1.5px;
+
+  --shadow-card: 0 16px 48px rgb(85 50 107 / 0.14);
+  --shadow-card-md: 0 20px 48px rgb(85 50 107 / 0.1);
+  --shadow-card-lg: 0 20px 60px rgb(85 50 107 / 0.08);
+  --shadow-card-sm: 0 12px 36px rgb(85 50 107 / 0.09);
+  --shadow-focus-input: 0 0 0 3px rgb(154 98 179 / 0.12);
+  --shadow-raised: 0 4px 16px rgb(85 50 107 / 0.07);
+  --shadow-button: 0 10px 28px rgb(85 50 107 / 0.28);
+  --shadow-button-sm: 0 6px 20px rgb(85 50 107 / 0.25);
+  --shadow-nav-scrolled: 0 4px 28px rgb(85 50 107 / 0.08);
+  --shadow-portrait: 0 40px 80px rgb(85 50 107 / 0.18);
+  --shadow-portrait-md: 0 32px 72px rgb(85 50 107 / 0.14);
+  --shadow-plum-badge: 0 16px 40px rgb(85 50 107 / 0.3);
+  --shadow-life-card: 0 24px 60px rgb(85 50 107 / 0.22);
+
+  --spacing-journey-line: 1.875rem;
+  --min-height-symptom-panel: 21.25rem;
+
+  /* Typography scale — patient-facing readability (see typography refactor plan) */
+  --text-hero: clamp(2.25rem, 5vw, 3.75rem);
+  --text-hero--line-height: 1.08;
+  --text-section: clamp(1.75rem, 4vw, 2.35rem);
+  --text-section--line-height: 1.18;
+  --text-accent: clamp(1.35rem, 3vw, 1.875rem);
+  --text-accent--line-height: 1.25;
+  --text-figure: clamp(1.75rem, 3vw, 2.5rem);
+  --text-figure--line-height: 1;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.72;
+  /* Named `copy` not `body` — avoids clash with `text-body` color utility */
+  --text-copy: 1.0625rem;
+  --text-copy--line-height: 1.72;
+  --text-ui: 1rem;
+  --text-ui--line-height: 1.5;
+  --text-meta: 0.875rem;
+  --text-meta--line-height: 1.55;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer components {
+  .type-eyebrow {
+    @apply text-meta font-semibold uppercase tracking-[0.18em];
+  }
+
+  /** Horizontal + vertical padding for main sections (matches --spacing-section-* tokens). */
+  .section-page {
+    padding-inline: var(--spacing-section-inline);
+    padding-block: var(--spacing-section-block);
+  }
+
+  @media (width >= 48rem) {
+    .section-page {
+      padding-inline: var(--spacing-section-inline-md);
+    }
+  }
+
+  @media (width >= 64rem) {
+    .section-page {
+      padding-inline: var(--spacing-section-inline-lg);
+    }
+  }
+
+  /** Narrow horizontal bands (e.g., footer): same inline padding as `.section-page`, less vertical space. */
+  .section-page-band {
+    padding-inline: var(--spacing-section-inline);
+    padding-block: 2.5rem;
+  }
+
+  @media (width >= 48rem) {
+    .section-page-band {
+      padding-inline: var(--spacing-section-inline-md);
+    }
+  }
+
+  @media (width >= 64rem) {
+    .section-page-band {
+      padding-inline: var(--spacing-section-inline-lg);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-blush text-charcoal font-sans antialiased overflow-x-hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-blush;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-sm bg-lavender;
+  }
 }
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-fade-up {
+  animation: fade-up 0.4s ease-out;
+}
+
