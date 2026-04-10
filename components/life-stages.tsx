@@ -34,15 +34,14 @@ export function LifeStages() {
         id="stages"
         className="section-page scroll-mt-hero-offset bg-white"
       >
-        <div className="type-eyebrow mb-2.5 text-gold">Your Journey</div>
         <h2 className="mb-2.5 font-serif text-section font-normal text-plum">
           Care for every <em className="text-purple">chapter</em> of
           life
         </h2>
-        <p className="mb-12 max-w-prose text-lead font-light text-body">
-          Women&apos;s health needs evolve throughout life. Dr Ganesh provides
-          expert, individualised care at every stage — from adolescence through
-          to menopause and beyond.
+        <p className="mb-12 max-w-2xl text-lead font-light text-body">
+          Your body tells a different story at every stage of life. Dr Ganesh
+          has spent 30 years learning every chapter — and is here for wherever
+          you are in yours.
         </p>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {STAGES.map((s) => (

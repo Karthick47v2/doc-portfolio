@@ -27,12 +27,11 @@ export default function FirstVisitPage() {
   return (
     <Reveal>
       <article className="scroll-mt-hero-offset bg-gradient-to-b from-blush via-white to-blush/50 pt-hero-offset pb-24">
-        <header className="section-page mx-auto max-w-prose-wide text-center">
-          <div className="type-eyebrow mb-3 text-gold">Patient information</div>
+        <header className="section-page mx-auto max-w-4xl text-center">
           <h1 className="mb-4 font-serif text-section font-normal text-plum">
             Your first visit
           </h1>
-          <p className="mx-auto max-w-prose-mid text-lead font-light leading-relaxed text-body">
+          <p className="text-lead font-light leading-relaxed text-body">
             A first appointment is usually a little longer, so you have time to
             explain what&apos;s been happening and ask questions. The goal is
             clarity — not rushed decisions.
@@ -42,18 +41,18 @@ export default function FirstVisitPage() {
               href="/booking"
               className="rounded-full border-none bg-plum px-7 py-3 text-ui font-semibold text-white no-underline transition-all hover:-translate-y-0.5 hover:bg-plum-mid hover:shadow-button-sm"
             >
-              Book an appointment →
+              Book an appointment
             </Link>
             <Link
               href="/patient-information"
               className="rounded-full border-hairline border-lavender bg-transparent px-7 py-3 text-ui font-medium text-plum no-underline transition-colors hover:border-purple hover:bg-lilac"
             >
-              Back to patient info →
+              Back to patient info
             </Link>
           </div>
         </header>
 
-        <section className="section-page mt-10 md:mt-14" aria-label="First visit content">
+        <section className="section-page pt-0" aria-label="First visit content">
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-2">
             <div className="rounded-[32px] border border-border-soft bg-white p-8 shadow-card-md md:p-10">
               <div className="type-eyebrow mb-3 text-gold">What to bring</div>

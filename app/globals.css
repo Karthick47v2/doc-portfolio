@@ -1,6 +1,33 @@
 @import "tailwindcss";
 
 @theme inline {
+  /*
+   * Stitch / Editorial Specialist palette (stitch/DESIGN.md + stitch/code.html).
+   * Semantic tokens — prefer these for new UI.
+   */
+  --color-primary: #38124f;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #4f2a66;
+  --color-on-primary-container: #c094d8;
+  --color-surface: #fff7fc;
+  --color-surface-container-low: #fdefff;
+  --color-surface-container-highest: #f4d9ff;
+  --color-on-surface: #2d0645;
+  --color-on-surface-variant: #4c444e;
+  --color-secondary: #774a9d;
+  --color-secondary-container: #d7a4ff;
+  --color-on-secondary-container: #603486;
+  --color-tertiary: #765b06;
+  --color-tertiary-fixed: #ffdf95;
+  --color-on-tertiary-fixed: #251a00;
+  --color-tertiary-fixed-dim: #e6c269;
+  --color-outline-variant: #cec3cf;
+
+  /* Ambient elevation (DESIGN.md §4) */
+  --shadow-stitch-ambient: 0 8px 24px rgb(45 6 69 / 0.06);
+  --shadow-stitch-card:
+    0 24px 64px rgb(56 18 79 / 0.22), 0 8px 24px rgb(45 6 69 / 0.06);
+
   /* Brand = logo.svg: stroke #55326b, fill #6c2d8e, detail #3e3748 */
   --color-plum: #55326b;
   --color-plum-mid: #6c2d8e;
@@ -139,7 +166,7 @@
   }
 
   body {
-    @apply bg-blush text-charcoal font-sans antialiased overflow-x-hidden;
+    @apply bg-surface text-on-surface font-sans antialiased overflow-x-hidden;
   }
 
   ::-webkit-scrollbar {
@@ -147,7 +174,7 @@
   }
 
   ::-webkit-scrollbar-track {
-    @apply bg-blush;
+    @apply bg-surface;
   }
 
   ::-webkit-scrollbar-thumb {
@@ -168,5 +195,9 @@
 
 @utility animate-fade-up {
   animation: fade-up 0.4s ease-out;
+}
+
+@utility bg-cta-gradient {
+  background: linear-gradient(135deg, #55326b 0%, #6c2d8e 55%, #3e3748 100%);
 }
 

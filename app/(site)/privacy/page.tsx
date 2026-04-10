@@ -3,7 +3,8 @@ import { Reveal } from "@/components/reveal";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — Dr Ganesh",
-  description: "A short privacy policy for this website.",
+  description:
+    "Privacy information for the Dr Ganesh website — what this site does and does not collect.",
 };
 
 export default function PrivacyPage() {
@@ -11,77 +12,85 @@ export default function PrivacyPage() {
     <Reveal>
       <article className="scroll-mt-hero-offset bg-gradient-to-b from-blush via-white to-blush/50 pt-hero-offset pb-24">
         <header className="section-page mx-auto max-w-prose-wide text-center">
-          <div className="type-eyebrow mb-3 text-gold">Privacy Policy</div>
           <h1 className="mb-4 font-serif text-section font-normal text-plum">
             Your privacy matters
           </h1>
-          <p className="mx-auto max-w-prose-mid text-lead font-light leading-relaxed text-body">
-            A short summary of what this website collects, how it&apos;s used,
-            and how to contact us if you have questions.
-          </p>
         </header>
 
-        <section className="section-page mt-10 md:mt-14" aria-label="Privacy policy content">
+        <section
+          className="section-page pt-0"
+          aria-label="Privacy policy content"
+        >
           <div className="mx-auto max-w-6xl rounded-[32px] border border-border-soft bg-white p-8 shadow-card-md md:p-10">
-            <div className="space-y-8 text-copy font-light leading-relaxed text-body">
+            <div className="space-y-10 text-copy font-light leading-relaxed text-body">
+
+              {/* About this site */}
               <div>
-                <div className="type-eyebrow mb-2.5 text-gold">What we collect</div>
+                <div className="type-eyebrow mb-2.5 text-gold">About this website</div>
                 <p>
-                  If you submit an enquiry via this website, you may provide
-                  personal information such as your name, email address, phone
-                  number, and your message.
+                  This website provides information about the specialist
+                  gynaecology practice of{" "}
+                  <strong className="font-medium text-charcoal">
+                    Dr Sabaratnam Ganeshananthan (Dr Ganesh)
+                  </strong>
+                  . It is an informational site — we do not host contact forms,
+                  patient portals, or any mechanism for you to submit personal
+                  information directly through this website.
                 </p>
               </div>
 
+              {/* What we collect */}
               <div>
-                <div className="type-eyebrow mb-2.5 text-gold">How we use it</div>
+                <div className="type-eyebrow mb-2.5 text-gold">What this site collects</div>
                 <p>
-                  We use enquiry information to respond to your request and to
-                  communicate with you about your enquiry or appointment.
+                  This website does not actively collect personal information.
+                  We do not use sign-up forms, enquiry forms, or any data
+                  capture tools that would result in your personal details being
+                  stored by this site.
+                </p>
+                <p className="mt-3">
+                  We aim to keep this website simple. We do not currently use
+                  third-party analytics, advertising cookies, or tracking
+                  pixels. If tools of this kind are introduced in future, this
+                  policy will be updated before they are deployed.
                 </p>
               </div>
 
+              {/* Booking portal */}
               <div>
-                <div className="type-eyebrow mb-2.5 text-gold">Sharing</div>
+                <div className="type-eyebrow mb-2.5 text-gold">Online booking</div>
                 <p>
-                  We do not sell personal information. We only share information
-                  when needed to operate the website or respond to your enquiry
-                  (for example, using a form delivery service to send your
-                  message to the practice inbox).
+                  The &ldquo;Book an Appointment&rdquo; links on this site
+                  redirect you to an external, third-party booking portal. Any
+                  personal or health information you provide to that portal is
+                  governed by the portal provider&apos;s own privacy policy —
+                  not this one. We encourage you to review their policy before
+                  submitting information.
                 </p>
               </div>
 
+              {/* External links */}
               <div>
                 <div className="type-eyebrow mb-2.5 text-gold">External links</div>
                 <p>
-                  This website may link to external websites. Their privacy
-                  practices are governed by their own policies.
+                  This website links to external websites including RANZCOG,
+                  hospital sites, and Medicare. Those sites are governed by
+                  their own privacy policies and we are not responsible for
+                  their practices.
                 </p>
               </div>
 
+              {/* Updates */}
               <div>
-                <div className="type-eyebrow mb-2.5 text-gold">Cookies</div>
+                <div className="type-eyebrow mb-2.5 text-gold">Updates to this policy</div>
                 <p>
-                  We aim to keep this website simple. If analytics or additional
-                  tools are introduced in future, this page will be updated.
+                  We may update this page from time to time to reflect changes
+                  in how the website operates. Any changes will be published
+                  here.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-border-soft bg-blush p-6">
-                <div className="text-meta font-semibold uppercase tracking-[0.08em] text-muted">
-                  Contact
-                </div>
-                <p className="mt-2">
-                  If you have questions about privacy, please contact us via the{" "}
-                  <a
-                    href="/contact"
-                    className="text-purple underline-offset-2 hover:underline"
-                  >
-                    contact page
-                  </a>
-                  .
-                </p>
-              </div>
+
             </div>
           </div>
         </section>
@@ -89,4 +98,3 @@ export default function PrivacyPage() {
     </Reveal>
   );
 }
-

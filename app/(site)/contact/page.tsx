@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ExternalLink, MapPin, Phone, Clock } from "lucide-react";
 import { Reveal } from "@/components/reveal";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Contact — Dr Ganesh",
@@ -9,144 +11,105 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const phoneHref = `tel:${siteConfig.phone.replace(/[^\d+]/g, "")}`;
+
   return (
     <Reveal>
       <article className="scroll-mt-hero-offset bg-gradient-to-b from-blush via-white to-blush/50 pt-hero-offset pb-24">
-        <header className="section-page mx-auto max-w-prose-wide text-center">
-          <div className="type-eyebrow mb-3 text-gold">Contact</div>
+        <header className="section-page mx-auto max-w-4xl text-center">
           <h1 className="mb-4 font-serif text-section font-normal text-plum">
             Get in touch
           </h1>
-          <p className="mx-auto max-w-prose-mid text-lead font-light leading-relaxed text-body">
-            Call the practice to book an appointment. A valid GP referral is required for a specialist appointment.
+          <p className="text-lead font-light leading-relaxed text-body">
+            Book your appointment online. A valid GP referral is required for all specialist appointments.
           </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Link
-              href="/booking"
-              className="rounded-full border-none bg-plum px-7 py-3 text-ui font-semibold text-white no-underline transition-all hover:-translate-y-0.5 hover:bg-plum-mid hover:shadow-button-sm"
-            >
-              Booking →
-            </Link>
-            <Link
-              href="/patient-information/referrals-medicare"
-              className="rounded-full border-hairline border-lavender bg-transparent px-7 py-3 text-ui font-medium text-plum no-underline transition-colors hover:border-purple hover:bg-lilac"
-            >
-              Referrals &amp; Medicare →
-            </Link>
-          </div>
         </header>
 
-        <section className="section-page mt-10 md:mt-14" aria-label="Contact details">
-          <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
+        <section className="section-page pt-0" aria-label="Contact details">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-2">
+
+            {/* Left — contact details */}
             <div className="rounded-[32px] border border-border-soft bg-white p-8 shadow-card-md md:p-10">
-              <div className="type-eyebrow mb-3 text-gold">Contact details</div>
-              <div className="space-y-6">
-                <div>
-                  <div className="text-meta font-semibold uppercase tracking-[0.08em] text-muted">
-                    Phone
+              <div className="type-eyebrow mb-6 text-gold">Contact Information</div>
+              <div className="space-y-7">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-lilac text-purple">
+                    <MapPin size={20} />
                   </div>
-                  <div className="mt-2 text-ui text-charcoal">(07) 3802 0899</div>
+                  <div>
+                    <div className="text-meta font-semibold uppercase tracking-[0.08em] text-muted">Address</div>
+                    <div className="mt-1.5 text-ui leading-relaxed text-charcoal">
+                      {siteConfig.address}<br />{siteConfig.city}
+                    </div>
+                  </div>
                 </div>
 
-                <div>
-                  <div className="text-meta font-semibold uppercase tracking-[0.08em] text-muted">
-                    Hours
+                <div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-lilac text-purple">
+                    <Phone size={20} />
                   </div>
-                  <div className="mt-2 text-ui text-charcoal">By appointment</div>
+                  <div>
+                    <div className="text-meta font-semibold uppercase tracking-[0.08em] text-muted">Phone</div>
+                    <a
+                      href={phoneHref}
+                      className="mt-1.5 block text-ui text-purple no-underline hover:underline"
+                    >
+                      {siteConfig.phone}
+                    </a>
+                  </div>
                 </div>
 
-                <div>
-                  <div className="text-meta font-semibold uppercase tracking-[0.08em] text-muted">
-                    Address
+                <div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-lilac text-purple">
+                    <Clock size={20} />
                   </div>
-                  <div className="mt-2 text-ui leading-relaxed text-charcoal">
-                    Park Ridge Shopping Centre
-                    <br />
-                    Park Ridge QLD 4125
+                  <div>
+                    <div className="text-meta font-semibold uppercase tracking-[0.08em] text-muted">Hours</div>
+                    <div className="mt-1.5 flex justify-between gap-6 text-ui text-charcoal">
+                      <span className="font-medium">Friday</span>
+                      <span>9:00 am – 5:00 pm</span>
+                    </div>
                   </div>
-                  <a
-                    href="https://www.google.com/maps/search/?api=1&query=Park%20Ridge%20Shopping%20Centre%2C%20Park%20Ridge%20QLD%204125"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-3 inline-block text-meta font-semibold text-purple underline-offset-2 hover:underline"
-                  >
-                    View on Google Maps →
-                  </a>
                 </div>
-
-                <div className="rounded-2xl border border-border-soft bg-blush p-6">
-                  <div className="text-meta font-semibold uppercase tracking-[0.08em] text-muted">
-                    Email &amp; fax
-                  </div>
-                  <p className="mt-2 text-copy font-light leading-relaxed text-body">
-                    These details will be added here shortly. In the meantime,
-                    please phone the practice.
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-8 rounded-2xl border border-border-soft bg-gradient-to-br from-plum/[0.04] via-lilac/40 to-blush p-6">
-                <div className="text-meta font-semibold uppercase tracking-[0.08em] text-muted">
-                  Emergency note
-                </div>
-                <p className="mt-2 text-copy font-light leading-relaxed text-body">
-                  This website does not provide medical advice. For urgent
-                  medical concerns, please contact your GP, call 000, or attend
-                  your nearest emergency department.
-                </p>
               </div>
             </div>
 
-            <div>
-              <div className="rounded-[32px] border border-border-soft bg-white p-8 shadow-card-md md:p-10">
-                <div className="type-eyebrow mb-3 text-gold">Booking</div>
-                <h2 className="mb-3 font-serif text-accent font-normal text-plum">
-                  Online booking coming soon
+            {/* Right — booking CTA */}
+            <div className="flex flex-col rounded-[32px] bg-gradient-to-br from-plum to-plum-deep p-8 shadow-card-md md:p-10">
+              <div>
+                <div className="type-eyebrow mb-4 text-gold">Appointments</div>
+                <h2 className="mb-4 font-serif text-accent font-normal text-white">
+                  Ready to book?
                 </h2>
-                <p className="text-copy font-light leading-relaxed text-body">
-                  We&apos;ll add a direct online booking link here shortly. For
-                  now, please call the practice to arrange an appointment.
-                </p>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <Link
-                    href="/booking"
-                    className="rounded-full border-none bg-plum px-7 py-3 text-ui font-semibold text-white no-underline transition-all hover:-translate-y-0.5 hover:bg-plum-mid hover:shadow-button-sm"
-                  >
-                    Go to booking →
-                  </Link>
-                  <a
-                    href="tel:0738020899"
-                    className="rounded-full border-hairline border-lavender bg-transparent px-7 py-3 text-ui font-medium text-plum no-underline transition-colors hover:border-purple hover:bg-lilac"
-                  >
-                    Call (07) 3802 0899 →
-                  </a>
-                </div>
+              </div>
+              <div className="my-auto space-y-3">
+                <Link
+                  href="/booking"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-ui font-semibold text-plum no-underline transition-all hover:-translate-y-0.5 hover:shadow-button-sm"
+                >
+                  Book an appointment
+                </Link>
+                <Link
+                  href="/patient-information/referrals-medicare"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-7 py-3.5 text-ui font-medium text-white no-underline backdrop-blur-sm transition-all hover:bg-white/20"
+                >
+                  Referrals &amp; Medicare info
+                  <ExternalLink size={14} strokeWidth={2} />
+                </Link>
               </div>
             </div>
+
           </div>
         </section>
 
-        <section className="section-page mt-10 md:mt-14" aria-label="Map">
-          <div className="mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-border-soft bg-white shadow-card-md">
-            <div className="px-8 pt-8 md:px-10 md:pt-10">
-              <div className="type-eyebrow mb-2.5 text-gold">Location</div>
-              <h2 className="mb-2 font-serif text-accent font-normal text-plum">
-                Park Ridge Shopping Centre
-              </h2>
-              <p className="mb-6 max-w-prose text-copy font-light leading-relaxed text-body">
-                For directions, open the map in Google Maps.
-              </p>
-            </div>
-            <div className="aspect-[16/9] w-full bg-blush">
-              <iframe
-                title="Map — Park Ridge Shopping Centre"
-                src="https://www.google.com/maps?q=Park%20Ridge%20Shopping%20Centre%20QLD%204125&output=embed"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="h-full w-full border-0"
-              />
-            </div>
-          </div>
+        <section className="mt-10 h-[640px] md:mt-14" aria-label="Map">
+          <iframe
+            title="Map — St Stephen's Hospital, Hervey Bay"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3607.128304639349!2d152.82128477703895!3d-25.299892977645015!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6beb7e27cd6a4a0b%3A0xc9be66a447f2a278!2sSt%20Stephen&#39;s%20Hospital!5e0!3m2!1sen!2sau!4v1775737507567!5m2!1sen!2sau"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="h-full w-full border-0"
+          />
         </section>
       </article>
     </Reveal>

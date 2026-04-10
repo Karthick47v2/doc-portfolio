@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { Reveal } from "@/components/reveal";
+import { doctorProfile } from "@/lib/content/doctor-profile";
+import { hasPublicImage } from "@/lib/public-images";
 function CredTick() {
   return (
     <div className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-lilac">
@@ -16,13 +18,7 @@ function CredTick() {
   );
 }
 
-const CREDENTIALS = [
-  "FRANZCOG",
-  "RANZCOG Examiner & Training Supervisor",
-  "Staff Specialist, Logan Hospital",
-  "Senior Lecturer (UQ) · Senior Lecturer (Griffith University)",
-  "30+ years’ experience",
-];
+const CREDENTIALS = doctorProfile.aboutCredentials;
 
 export function About() {
   return (
@@ -38,13 +34,19 @@ export function About() {
               aria-hidden
             />
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[32px] rounded-br-[80px] bg-gradient-to-br from-lilac to-lavender shadow-portrait-md">
-              <Image
-                src="/images/dr-ganesh-profile.png"
-                alt="Dr Ganesh in consultation"
-                fill
-                sizes="(max-width: 1024px) 100vw, 45vw"
-                className="object-cover object-top"
-              />
+              {hasPublicImage("/images/dr-ganesh-profile.png") ? (
+                <Image
+                  src="/images/dr-ganesh-profile.png"
+                  alt="Dr Ganesh in consultation"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                  className="object-cover object-top"
+                />
+              ) : (
+                <div className="flex h-full items-center justify-center px-6 text-center font-serif text-accent text-plum/70">
+                  30+ years of specialist care
+                </div>
+              )}
             </div>
             <div className="absolute -bottom-2 -right-2 z-10 min-w-45 rounded-[18px] bg-plum px-5 py-4 shadow-plum-badge max-sm:right-0">
               <div className="font-serif text-figure font-medium text-gold">
@@ -57,17 +59,13 @@ export function About() {
           </div>
 
           <div>
-            <div className="type-eyebrow mb-2.5 text-gold">About Dr Ganesh</div>
             <h2 className="mb-3 font-serif text-section font-normal text-plum">
               Experienced care,
               <br />
               <em className="text-purple">genuine compassion</em>
             </h2>
             <p className="mb-4 text-lead font-light text-body">
-              Dr Sabaratnam Ganeshananthan — warmly known as Dr Ganesh — is a
-              Specialist Gynaecologist with over 30 years of experience in
-              women&apos;s health. He currently serves as a Staff Specialist at
-              Logan Hospital, part of the Metro South Health Service Network.
+              {doctorProfile.homeAboutIntro}
             </p>
             <p className="mb-4 text-copy font-light text-body">
               Dr Ganesh is a Fellow of the Royal Australian and New Zealand

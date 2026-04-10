@@ -7,6 +7,8 @@ export type ProcedureBody = {
   title: string;
   /** Short summary used on index cards. */
   excerpt: string;
+  /** Path to a hero photo inside /public (e.g. "/images/procedures/lapara.jpg"). */
+  image?: string;
   /** Verbatim-ish blocks copied from CoNTENT.md (structured, not markdown). */
   body: ContentBlock[];
 };
@@ -17,6 +19,7 @@ export const proceduresBody: ProcedureBody[] = [
     title: "Laparoscopic Surgery",
     excerpt:
       "Laparoscopic (keyhole) surgery is performed through small incisions, often with less pain, smaller scars and faster recovery than open surgery.",
+    image: "/images/procedures/lapara.jpg",
     body: [
       { type: "heading", level: 3, text: "What is Laparoscopic Surgery?" },
       {
@@ -93,6 +96,7 @@ export const proceduresBody: ProcedureBody[] = [
     title: "Hysteroscopic Surgery",
     excerpt:
       "Hysteroscopy inspects the uterine cavity via the cervix and can be diagnostic or operative, without abdominal incisions.",
+    image: "/images/procedures/hyst-sur.jpg",
     body: [
       { type: "heading", level: 3, text: "What is Hysteroscopic Surgery?" },
       {
@@ -143,6 +147,7 @@ export const proceduresBody: ProcedureBody[] = [
     title: "Hysterectomy",
     excerpt:
       "A hysterectomy is the surgical removal of the uterus. After a hysterectomy, you will no longer menstruate or be able to conceive.",
+    image: "/images/procedures/hyst.jpg",
     body: [
       { type: "heading", level: 3, text: "What is a Hysterectomy?" },
       {
@@ -220,6 +225,7 @@ export const proceduresBody: ProcedureBody[] = [
     title: "Endometrial Ablation",
     excerpt:
       "Endometrial ablation is a procedure to treat abnormal or heavy uterine bleeding by removing or destroying the lining of the uterus.",
+    image: "/images/procedures/endo.jpg",
     body: [
       { type: "heading", level: 3, text: "What is Endometrial Ablation?" },
       {
@@ -265,6 +271,7 @@ export const proceduresBody: ProcedureBody[] = [
     title: "Colposcopy",
     excerpt:
       "Colposcopy closely examines the cervix, vagina and vulva using a magnifying colposcope to investigate abnormal screening results or symptoms.",
+    image: "/images/procedures/col.jpg",
     body: [
       { type: "heading", level: 3, text: "What is Colposcopy?" },
       {
@@ -317,6 +324,7 @@ export const proceduresBody: ProcedureBody[] = [
     title: "Cystoscopy",
     excerpt:
       "Cystoscopy uses a small camera to look inside the bladder to diagnose urinary conditions such as recurrent UTIs, blood in urine, or pelvic pain.",
+    image: "/images/procedures/cyst.jpg",
     body: [
       { type: "heading", level: 3, text: "What is Cystoscopy?" },
       {
@@ -349,6 +357,7 @@ export const proceduresBody: ProcedureBody[] = [
     title: "Pelvic Floor Surgery",
     excerpt:
       "Pelvic floor surgery repairs weakened pelvic floor muscles and tissues, usually considered when conservative treatments haven’t provided adequate relief.",
+    image: "/images/procedures/pelv-floor-sur.jpg",
     body: [
       { type: "heading", level: 3, text: "What is Pelvic Floor Surgery?" },
       {
@@ -407,6 +416,7 @@ export const proceduresBody: ProcedureBody[] = [
     title: "Dilation & Curettage (D&C)",
     excerpt:
       "A D&C dilates the cervix so the uterine lining can be removed by scraping or suction. It is a safe and minor surgical procedure.",
+    image: "/images/procedures/dnc.jpg",
     body: [
       { type: "heading", level: 3, text: "What is a D&C?" },
       {

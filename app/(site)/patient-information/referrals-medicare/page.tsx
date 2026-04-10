@@ -19,12 +19,11 @@ export default function ReferralsMedicarePage() {
   return (
     <Reveal>
       <article className="scroll-mt-hero-offset bg-gradient-to-b from-blush via-white to-blush/50 pt-hero-offset pb-24">
-        <header className="section-page mx-auto max-w-prose-wide text-center">
-          <div className="type-eyebrow mb-3 text-gold">Patient information</div>
+        <header className="section-page mx-auto max-w-4xl text-center">
           <h1 className="mb-4 font-serif text-section font-normal text-plum">
             Referrals &amp; Medicare
           </h1>
-          <p className="mx-auto max-w-prose-mid text-lead font-light leading-relaxed text-body">
+          <p className="text-lead font-light leading-relaxed text-body">
             Simple guidance on what you need for a specialist appointment and
             how Medicare rebates typically apply.
           </p>
@@ -33,18 +32,18 @@ export default function ReferralsMedicarePage() {
               href="/patient-information/first-visit"
               className="rounded-full border-none bg-plum px-7 py-3 text-ui font-semibold text-white no-underline transition-all hover:-translate-y-0.5 hover:bg-plum-mid hover:shadow-button-sm"
             >
-              Prepare for your visit →
+              Prepare for your visit
             </Link>
             <Link
               href="/patient-information"
               className="rounded-full border-hairline border-lavender bg-transparent px-7 py-3 text-ui font-medium text-plum no-underline transition-colors hover:border-purple hover:bg-lilac"
             >
-              Back to patient info →
+              Back to patient info
             </Link>
           </div>
         </header>
 
-        <section className="section-page mt-10 md:mt-14" aria-label="Referrals and Medicare details">
+        <section className="section-page pt-0" aria-label="Referrals and Medicare details">
           <div className="mx-auto max-w-6xl rounded-[32px] border border-border-soft bg-white p-8 shadow-card-md md:p-10">
             <div className="type-eyebrow mb-3 text-gold">Key points</div>
             <ul className="m-0 list-none space-y-3 p-0 text-copy font-light leading-relaxed text-body">
@@ -62,8 +61,7 @@ export default function ReferralsMedicarePage() {
               </div>
               <p className="mt-2 text-copy font-light leading-relaxed text-body">
                 This page provides general information only. Medicare and private
-                health insurance arrangements can vary. If you&apos;re unsure, we
-                can guide you on what to ask your GP or health fund.
+                health insurance arrangements can vary.
               </p>
             </div>
           </div>

@@ -11,6 +11,8 @@ export type ServiceBody = {
   title: string;
   /** Short summary used on index cards. */
   excerpt: string;
+  /** Path to a hero photo inside /public (e.g. "/images/conditions/pcos.jpg"). */
+  image?: string;
   /** Verbatim-ish blocks copied from CoNTENT.md (structured, not markdown). */
   body: ContentBlock[];
 };
@@ -21,6 +23,7 @@ export const servicesBody: ServiceBody[] = [
     title: "Adolescent Gynaecology",
     excerpt:
       "Gynaecological symptoms are relatively common in children and adolescents, and it is important that a correct assessment is made and appropriate management is planned.",
+    image: "/images/conditions/ad-gyn.jpg",
     body: [
       { type: "heading", level: 3, text: "What is Adolescent Gynaecology?" },
       {
@@ -72,6 +75,7 @@ export const servicesBody: ServiceBody[] = [
     title: "Menstrual Disorders",
     excerpt:
       "Heavy, painful, irregular, or unpredictable periods can have a significant impact on quality of life. Understanding the cause is the first step to finding relief.",
+    image: "/images/conditions/men-dis.jpg",
     body: [
       { type: "heading", level: 3, text: "What is Normal?" },
       {
@@ -198,6 +202,7 @@ export const servicesBody: ServiceBody[] = [
     title: "Endometriosis & Pelvic Pain",
     excerpt:
       "Endometriosis is the presence of normal uterine (endometrial) cells in abnormal locations other than the uterus and can cause significant pain and fertility problems.",
+    image: "/images/conditions/end-pelv-pain.jpg",
     body: [
       { type: "heading", level: 3, text: "What is Endometriosis?" },
       {
@@ -271,6 +276,7 @@ export const servicesBody: ServiceBody[] = [
     title: "Uterine Fibroids",
     excerpt:
       "Fibroids are abnormal growths in the uterus. Most women with uterine fibroids experience no symptoms, but they can cause heavy or painful periods, pressure symptoms, and fertility problems.",
+    image: "/images/conditions/ut-fib.jpg",
     body: [
       { type: "heading", level: 3, text: "What are Fibroids?" },
       {
@@ -326,6 +332,7 @@ export const servicesBody: ServiceBody[] = [
     title: "Pelvic Organ Prolapse",
     excerpt:
       "Pelvic organ prolapse occurs when a tear in the tissues or a weakness of the pelvic floor causes pelvic organs to bulge into the vagina.",
+    image: "/images/conditions/pel-pro.jpg",
     body: [
       { type: "heading", level: 3, text: "What is Pelvic Organ Prolapse?" },
       {
@@ -411,6 +418,7 @@ export const servicesBody: ServiceBody[] = [
     title: "Polycystic Ovarian Syndrome (PCOS)",
     excerpt:
       "PCOS is a hormonal disorder that affects women of reproductive age and can cause irregular periods, symptoms of high androgens, and fertility problems.",
+    image: "/images/conditions/pcos.jpg",
     body: [
       { type: "heading", level: 3, text: "What is PCOS?" },
       {
@@ -483,6 +491,7 @@ export const servicesBody: ServiceBody[] = [
     title: "Cervical Screening & Abnormal Results",
     excerpt:
       "Cervical cancer screening tests the cells in the cervix to detect abnormal changes, including testing for HPV, which causes almost all cases of cervical cancer.",
+    image: "/images/conditions/cy.jpg",
     body: [
       { type: "heading", level: 3, text: "Cervical Screening Explained" },
       {
@@ -562,6 +571,7 @@ export const servicesBody: ServiceBody[] = [
     title: "Gynaecological Cancers",
     excerpt:
       "Gynaecological cancers include ovarian, uterine, and cervical cancer. Early detection and diagnosis is key to a good prognosis.",
+    image: "/images/conditions/ov-can.jpg",
     body: [
       { type: "heading", level: 3, text: "Ovarian Cancer" },
       {
@@ -734,6 +744,7 @@ export const servicesBody: ServiceBody[] = [
     title: "Menopause & HRT",
     excerpt:
       "Menopause is the final menstrual period and occurs because the ovaries stop ovulating and no longer produce oestrogen. Symptoms can significantly impact quality of life.",
+    image: "/images/conditions/meno.jpg",
     body: [
       { type: "heading", level: 3, text: "What is Menopause?" },
       {
@@ -792,6 +803,7 @@ export const servicesBody: ServiceBody[] = [
     title: "Osteoporosis",
     excerpt:
       "Osteoporosis is a condition characterised by fragile bones and increased risk of fractures. Menopause and reduced oestrogen are major drivers of bone loss.",
+    image: "/images/conditions/ostro.jpg",
     body: [
       { type: "heading", level: 3, text: "What is Osteoporosis?" },
       {
@@ -839,6 +851,7 @@ export const servicesBody: ServiceBody[] = [
     title: "Incontinence",
     excerpt:
       "Urinary incontinence is the loss of bladder control. It is common and treatable, but many people do not seek help due to embarrassment.",
+    image: "/images/conditions/incont.jpg",
     body: [
       { type: "heading", level: 3, text: "What is Urinary Incontinence?" },
       {
@@ -918,6 +931,7 @@ export const servicesBody: ServiceBody[] = [
     title: "Pelvic Inflammatory Disease (PID)",
     excerpt:
       "PID refers to infection or inflammation of pelvic organs and tissues, usually caused by bacterial spread from the vagina into the uterus, fallopian tubes or ovaries.",
+    image: "/images/conditions/pid.jpg",
     body: [
       { type: "heading", level: 3, text: "What is PID?" },
       {
@@ -979,6 +993,7 @@ export const servicesBody: ServiceBody[] = [
     title: "Recurrent UTI",
     excerpt:
       "Recurrent urinary tract infections (UTIs) are infections of the urinary tract that either don't respond to treatment or keep recurring.",
+    image: "/images/conditions/uti.jpg",
     body: [
       { type: "heading", level: 3, text: "What is Recurrent UTI?" },
       {
@@ -1059,6 +1074,7 @@ export const servicesBody: ServiceBody[] = [
     title: "Contraception",
     excerpt:
       "Contraception reduces the likelihood of pregnancy, but condom use is still necessary to prevent sexually transmitted infections.",
+    image: "/images/conditions/contr.jpg",
     body: [
       { type: "heading", level: 3, text: "What is Contraception?" },
       {
@@ -1110,6 +1126,7 @@ export const servicesBody: ServiceBody[] = [
     title: "Fertility Assessment",
     excerpt:
       "If you’ve been trying to conceive without success, investigations can identify treatable causes and guide next steps.",
+    image: "/images/conditions/fert-assess.jpg",
     body: [
       { type: "heading", level: 3, text: "When to Seek Help" },
       {
@@ -1165,6 +1182,7 @@ export const servicesBody: ServiceBody[] = [
     title: "Recurrent Miscarriage",
     excerpt:
       "If you have three or more consecutive early pregnancy losses, this is called recurrent miscarriage. A structured evaluation can identify contributing factors and guide treatment.",
+    image: "/images/conditions/mis-car.jpg",
     body: [
       { type: "heading", level: 3, text: "What is Recurrent Miscarriage?" },
       {

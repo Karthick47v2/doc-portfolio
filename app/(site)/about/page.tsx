@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import type { LucideIcon } from "lucide-react";
+import Image from "next/image";
+import { GraduationCap, Award, Heart, Stethoscope } from "lucide-react";
 import { Reveal } from "@/components/reveal";
-import { AboutStoryPlaceholder } from "@/components/about-page-story-placeholder";
+import { doctorProfile } from "@/lib/content/doctor-profile";
+import { hasPublicImage } from "@/lib/public-images";
 
 export const metadata: Metadata = {
   title: "About Us — Dr Ganesh",
@@ -8,52 +12,59 @@ export const metadata: Metadata = {
     "30+ years in specialist gynaecology care. RANZCOG training supervisor; evidence-based, patient-centred care.",
 };
 
-const STORY_BLOCKS = [
+type Qualification = {
+  abbr: string;
+  full: string;
+  logo?: string;
+  Icon?: LucideIcon;
+};
+
+const qualifications: Qualification[] = [
   {
-    variant: 1 as const,
-    label: "Experience & compassionate care",
-    body: (
-      <>
-        <p>
-          With over 30 years of experience in women&apos;s health, Dr Ganesh
-          brings exceptional depth of knowledge and a commitment to
-          compassionate, patient-centred care. He is currently working as
-          Clinical Director and Senior Staff Specialist in Obstetrics &amp;
-          Gynaecology at Hervey Bay &amp; Maryborough Hospitals, Fraser Coast,
-          Wide Bay Hospitals and Health Service.
-        </p>
-      </>
-    ),
+    abbr: "MBBS",
+    full: "Bachelor of Medicine and Bachelor of Surgery",
+    Icon: GraduationCap,
   },
   {
-    variant: 2 as const,
-    label: "Teaching & professional standards",
-    body: (
-      <>
-        <p>
-          Dr Ganesh is a training supervisor and examiner of the Royal Australian
-          and New Zealand College of Obstetricians and Gynaecologists
-          (RANZCOG). He holds senior academic appointments as a senior lecturer
-          at the Rural Clinical School, University of Queensland, and as a
-          senior lecturer at the School of Medicine, Griffith University, Gold
-          Coast Campus.
-        </p>
-      </>
-    ),
+    abbr: "FRANZCOG",
+    full: "Fellow of the Royal Australian and New Zealand College of Obstetricians and Gynaecologists",
+    logo: "/images/ranzcog-shield.svg",
   },
   {
-    variant: 3 as const,
-    label: "Research & evidence-based practice",
-    body: (
-      <>
-        <p>
-          His research contributions include clinical audits, retrospective
-          analyses, peer-reviewed publications, and invited guest lectures —
-          reflecting a sustained commitment to advancing women&apos;s health
-          through evidence-based practice.
-        </p>
-      </>
-    ),
+    abbr: "AGES Level 5",
+    full: "Advanced Laparoscopic Surgery",
+    Icon: Award,
+  },
+  {
+    abbr: "Clinical Director",
+    full: `Obstetrics & Gynaecology — ${doctorProfile.practiceScope}`,
+    Icon: Stethoscope,
+  },
+  {
+    abbr: "Training Supervisor & Examiner",
+    full: "Royal Australian and New Zealand College of Obstetricians and Gynaecologists (RANZCOG)",
+    logo: "/images/ranzcog-shield.svg",
+  },
+];
+
+const values = [
+  {
+    icon: Heart,
+    title: "Compassionate Listening",
+    description:
+      "Every appointment begins with listening — really listening. Your experience, concerns, and goals shape everything that follows.",
+  },
+  {
+    icon: Award,
+    title: "Clinical Excellence",
+    description:
+      "More than 30 years of specialist training and practice ensures you receive care grounded in the very latest evidence.",
+  },
+  {
+    icon: GraduationCap,
+    title: "Patient Empowerment",
+    description:
+      "You deserve to understand your body and your options. We take the time to explain everything clearly and honestly.",
   },
 ];
 
@@ -61,122 +72,147 @@ export default function AboutPage() {
   return (
     <Reveal>
       <article className="scroll-mt-hero-offset bg-gradient-to-b from-blush via-white to-blush/50 pt-hero-offset pb-24">
-        {/* Intro */}
-        <header className="section-page mx-auto max-w-prose-wide text-center">
-          <div className="type-eyebrow mb-3 text-gold">About Us</div>
+
+        {/* Page hero */}
+        <header className="section-page mx-auto max-w-4xl text-center">
           <h1 className="mb-4 font-serif text-section font-normal text-plum">
-            Dr Sabaratnam Ganeshananthan
+            Meet Dr. Sabaratnam{" "}
+            <em className="text-purple">Ganeshananthan</em>
           </h1>
-          <p className="mx-auto max-w-prose-mid text-lead font-light leading-relaxed text-body">
-            Specialist Gynaecologist — care that listens, explains, and respects
-            your choices.
+          <p className="text-lead font-light leading-relaxed text-body">
+            Specialist Gynaecologist with over 30 years of experience — known
+            warmly to his patients as <strong className="font-medium text-charcoal">Dr. Ganesh</strong>.
           </p>
         </header>
 
-        {/* Alternating story blocks */}
-        <div className="mt-6 flex flex-col gap-20 md:gap-24 lg:gap-28">
-          {STORY_BLOCKS.map((block, i) => {
-            const imageOnLeft = i % 2 === 0;
-            return (
-              <section
-                key={block.variant}
-                aria-labelledby={`about-block-${i}-heading`}
-                className="section-page"
-              >
-                <div
-                  className={`mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-20 ${
-                    imageOnLeft ? "" : ""
-                  }`}
-                >
-                  <div
-                    className={
-                      imageOnLeft
-                        ? "lg:col-start-1 lg:row-start-1"
-                        : "lg:col-start-2 lg:row-start-1"
-                    }
-                  >
-                    <AboutStoryPlaceholder variant={block.variant} label={block.label} />
+        {/* Bio section */}
+        <section
+          className="section-page pt-0"
+          aria-labelledby="about-bio-heading"
+        >
+          <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-16 lg:grid-cols-2">
+            {/* Photo */}
+            <div className="relative mx-auto w-full max-w-md lg:mx-0">
+              <div
+                className="absolute -left-5 -top-5 h-20 w-20 rounded-full border-[1.5px] border-dashed border-lavender opacity-50 max-sm:hidden"
+                aria-hidden
+              />
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[32px] rounded-br-[80px] bg-gradient-to-br from-lilac to-lavender shadow-portrait-md">
+                {hasPublicImage("/images/dr-ganesh-profile.png") ? (
+                  <Image
+                    src="/images/dr-ganesh-profile.png"
+                    alt="Dr Ganesh in consultation"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 45vw"
+                    className="object-cover object-top"
+                  />
+                ) : (
+                  <div className="flex h-full items-center justify-center px-6 text-center font-serif text-accent text-plum/70">
+                    Dr Ganesh
                   </div>
-                  <div
-                    className={
-                      imageOnLeft
-                        ? "lg:col-start-2"
-                        : "lg:col-start-1 lg:row-start-1"
-                    }
-                  >
-                    <h2
-                      id={`about-block-${i}-heading`}
-                      className="sr-only"
-                    >
-                      {block.label}
-                    </h2>
-                    <div className="space-y-4 text-copy font-light leading-relaxed text-body">
-                      {block.body}
-                    </div>
-                  </div>
-                </div>
-              </section>
-            );
-          })}
-        </div>
+                )}
+              </div>
+            </div>
 
-        <section className="section-page mt-10 md:mt-14" aria-labelledby="about-care-heading">
-          <div className="mx-auto max-w-6xl rounded-[32px] border border-border-soft bg-white/70 p-8 shadow-card-md backdrop-blur md:p-12">
-            <h2
-              id="about-care-heading"
-              className="mb-4 font-serif text-accent font-normal text-plum"
-            >
-              Calm, thorough, and genuinely patient-centred
-            </h2>
-            <div className="space-y-4 text-copy font-light leading-relaxed text-body">
-              <p>
-                Many gynaecological problems are sensitive and can impact daily
-                life in ways that are hard to explain. Dr Ganesh&apos;s approach is
-                built around creating a respectful, judgement-free space where
-                you can talk openly and feel heard.
-              </p>
-              <p>
-                Many women feel too embarrassed to talk to their doctor about
-                gynaecological concerns — or they simply don&apos;t realise that
-                effective treatments are readily available. You deserve care that
-                is practical, respectful, and focused on helping you feel better.
-              </p>
-              <p>
-                Care is always based on careful assessment and clear
-                explanations. When there are options, you&apos;ll understand the
-                benefits, risks, and likely outcomes — so decisions feel
-                informed, not rushed.
-              </p>
+            {/* Text */}
+            <div className="pt-4">
+              <h2
+                id="about-bio-heading"
+                className="mb-5 font-serif text-accent font-normal text-plum"
+              >
+                30+ Years Dedicated to Women&apos;s Health
+              </h2>
+              <div className="space-y-4 text-copy font-light leading-relaxed text-body">
+                {doctorProfile.longBioParagraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+                <p>
+                  Gynaecological problems can lead to significant distress, pain, and impact on
+                  quality of life and relationships. His practice is built on making every patient
+                  feel heard, respected, and confident in their care — offering thorough assessment
+                  and comprehensive management of the full range of gynaecological conditions. Where
+                  surgical treatment is indicated, he has a strong preference for a{" "}
+                  <strong className="font-medium text-charcoal">
+                    minimally invasive (keyhole) approach
+                  </strong>{" "}
+                  where possible.
+                </p>
+              </div>
+
             </div>
           </div>
         </section>
 
-        {/* Featured surgical approach — full emphasis */}
-        <section className="section-page mt-8 md:mt-12" aria-labelledby="about-surgery-heading">
-          <div className="mx-auto grid max-w-6xl grid-cols-1 items-stretch gap-10 overflow-hidden rounded-[32px] border border-border-soft bg-gradient-to-br from-plum/[0.04] via-lilac/50 to-blush shadow-card-md lg:grid-cols-[1fr_minmax(0,1.1fr)] lg:gap-0">
-            <div className="flex flex-col justify-center p-8 md:p-12 lg:p-14">
-              <div className="type-eyebrow mb-3 text-gold">Clinical approach</div>
+        {/* Qualifications & Credentials strip */}
+        <section className="section-page bg-white pt-0" aria-labelledby="about-credentials-heading">
+          <div className="mx-auto max-w-7xl">
+            <h2
+              id="about-credentials-heading"
+              className="mb-8 text-center font-serif text-accent font-normal text-plum"
+            >
+              Qualifications &amp; Credentials
+            </h2>
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              {qualifications.map(({ abbr, full, logo, Icon }) => (
+                <li
+                  key={abbr}
+                  className="flex flex-col items-center rounded-[20px] border border-border-soft bg-white px-5 py-7 text-center shadow-card-sm"
+                >
+                  {/* Logo / icon area — fixed height so all cards align */}
+                  <div className="mb-5 flex h-20 w-20 items-center justify-center">
+                    {logo ? (
+                      <Image
+                        src={logo}
+                        alt=""
+                        width={80}
+                        height={80}
+                        className="object-contain"
+                        aria-hidden
+                      />
+                    ) : Icon ? (
+                      <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-lilac">
+                        <Icon size={36} className="text-purple" aria-hidden />
+                      </div>
+                    ) : null}
+                  </div>
+                  <span className="mb-1.5 font-serif text-[1rem] font-medium leading-snug text-plum">
+                    {abbr}
+                  </span>
+                  <span className="text-meta font-light leading-snug text-muted">{full}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Care Philosophy */}
+        <section
+          className="section-page bg-blush"
+          aria-labelledby="about-philosophy-heading"
+        >
+          <div className="mx-auto max-w-6xl">
+            <div className="mx-auto mb-12 max-w-xl text-center">
               <h2
-                id="about-surgery-heading"
-                className="mb-4 font-serif text-accent font-normal text-plum"
+                id="about-philosophy-heading"
+                className="font-serif text-section font-normal text-plum"
               >
-                Minimally invasive care, when surgery is needed
+                Dr. Ganesh&apos;s{" "}
+                <em className="text-purple">Care Philosophy</em>
               </h2>
-              <p className="text-copy font-light leading-relaxed text-body">
-                Where surgical treatment is indicated, Dr Ganesh has a strong
-                preference for minimally invasive (keyhole) approaches. He holds
-                advanced laparoscopic surgical accreditation at{" "}
-                <strong className="font-medium text-plum">AGES Level 5</strong>{" "}
-                — one of the highest levels of laparoscopic surgical training.
-              </p>
             </div>
-            <div className="relative flex items-stretch border-t border-border-soft bg-gradient-to-br from-lilac/90 to-lavender/40 p-6 sm:p-8 lg:border-l lg:border-t-0">
-              <AboutStoryPlaceholder
-                variant={4}
-                label="Advanced laparoscopic surgery"
-                className="max-w-none flex min-h-0 w-full items-center"
-                frameClassName="aspect-auto min-h-[260px] max-h-[min(420px,50vh)] shadow-card-sm"
-              />
+            <div className="grid gap-6 md:grid-cols-3">
+              {values.map(({ icon: Icon, title, description }) => (
+                <div
+                  key={title}
+                  className="rounded-[20px] border border-border-soft bg-white p-7 shadow-card-sm"
+                >
+                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-lilac">
+                    <Icon size={22} className="text-purple" aria-hidden />
+                  </div>
+                  <h3 className="mb-2 font-serif text-accent font-normal text-plum">{title}</h3>
+                  <p className="text-copy font-light leading-relaxed text-body">{description}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
